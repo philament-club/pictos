@@ -26,4 +26,4 @@ One line in `PICTOS` (24 × 24 grid, y down; outlines clockwise, holes counter-c
 
 ## Licence
 
-[SIL Open Font License 1.1](OFL.txt). The script is part of the Font Software.
+[SIL Open Font License 1.1](LICENSE). The script is part of the Font Software.
