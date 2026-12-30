@@ -7,7 +7,7 @@
 To add one: a line in PICTOS (24 x 24 grid, y down), then ./pictos.py
 Outlines turn clockwise, holes the other way. A tuple (x1, y1, x2, y2, width) is a thick line.
 
-./pictos.py           writes dist/ (pictos.woff2, pictostext.woff2, pictos.css, index.html specimen)
+./pictos.py           writes dist/ (pictos.woff2, pictostext.woff2, pictos.css, index.html and specimen.svg)
 ./pictos.py --inline  prints the @font-face rules with the fonts inlined (data: URIs), for embedding in a page
 """
 import base64
@@ -103,6 +103,20 @@ def face(name, src):
     return f'@font-face{{font-family:{name};src:url({src}) format("woff2");font-weight:1 1000;font-style:oblique 0deg 20deg;unicode-range:{codes()}}}'
 
 
+def sheet():
+    cell, cols, k = 120, 6, 3
+    rows = -(-len(PICTOS) // cols)
+    items = []
+    for i, (c, parts) in enumerate(PICTOS.items()):
+        w = WIDTHS.get(c, 24) * k
+        x, y = i % cols * cell + (cell - w) / 2, i // cols * cell + 18
+        items.append(f'<path transform="translate({x:g} {y:g}) scale({k})" d="{" ".join(map(path_of, parts))}"/>'
+                     f'<text x="{i % cols * cell + cell / 2}" y="{i // cols * cell + 106}" text-anchor="middle">U+{ord(c):X}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cols * cell} {rows * cell}" width="{cols * cell}" height="{rows * cell}">'
+            '<style>path{fill:#1a1a1f}text{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#8a8a94}'
+            '@media(prefers-color-scheme:dark){path{fill:#e6e6ea}}</style>' + "".join(items) + "</svg>\n")
+
+
 def specimen():
     cells = "".join(f'<li><b>{c}</b><i>U+{ord(c):X}</i></li>' for c in PICTOS)
     return f"""<!doctype html>
@@ -126,4 +140,5 @@ if __name__ == "__main__":
         (dist / f"{name.lower()}.woff2").write_bytes(data)
     (dist / "pictos.css").write_text("\n".join(face(name, f"{name.lower()}.woff2") for name in fonts) + "\n")
     (dist / "index.html").write_text(specimen())
+    (dist / "specimen.svg").write_text(sheet())
     print(len(PICTOS), "drawings,", sum(map(len, fonts.values())), "bytes")
