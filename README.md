@@ -2,7 +2,7 @@
 
 Our own drawings for emoji, as a tiny font: black, bold, chunky. Type the normal emoji (🤖 🎧 📻 …), the font draws ours instead of the system's colour ones. Made for philament.club.
 
-![The 62 drawings of Pictos, black on a light or dark background](dist/specimen.svg)
+![The 63 drawings of Pictos, black on a light or dark background](dist/specimen.svg)
 
 ```sh
 ./pictos.py           # dist/: pictos.woff2, pictostext.woff2, pictos.css, index.html and specimen.svg
