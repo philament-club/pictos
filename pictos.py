@@ -71,6 +71,7 @@ PICTOS = {
     "🍯": ["M4.500 0h15v4.500h-15z", "M4 6h16l3.500 4.500v8.500L19 24H5L.5 19v-8.500zM12 9l-5 3v6l5 3 5-3v-6z", "M12 12l2.500 1.500v3L12 18l-2.500-1.500v-3z"],  # the honeypot, with its cell
     "⛏": [(2, 22, 15.500, 8.500, 3.6), "M6.500 0.500C15 0.500 23.500 9 23.500 17.500L20 19C19.500 12 12 4.500 5 4z"],
     "⌨": ["M0 4h24v16H0z" + "".join(f"M{x} {y}v2.600h2.600v-2.600z" for y in (6.5, 10.5) for x in (2.6, 6.7, 10.8, 14.9, 18.8)) + "M6 14.800v2.600h12v-2.600z"],
+    "🪜": ["M4 0h3.600v24H4zM16.400 0H20v24h-3.600z", "M7 3h10v3H7zM7 8h10v3H7zM7 13h10v3H7zM7 18h10v3H7z"],
 }
 WIDTHS = {"🎚": 38}  # 24 for the others
 SILENT = [0x200D, 0xFE0F, *range(0x1F3FB, 0x1F400)]  # skin tones and joiners: accepted, not drawn
